@@ -7,163 +7,192 @@ lang: zh-Hans
 date: 2026-12-07 20:40:00 -0500
 ---
 <style>
-#public-web-article [hidden] { display: none !important; }
+html:not([data-lang]) #public-web-article [data-i18n="en"] { display: none; }
 #public-web-article a, #public-web-article a:visited {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: .16em;
 }
-#public-web-article button:focus-visible {
-  outline: 2px solid #111;
-  outline-offset: 3px;
-}
-#public-web-article .tool-row, #public-web-article .tools {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .45rem;
-}
-#public-web-article .tools { justify-content: space-between; margin-block-end: 1rem; }
-#public-web-article .btn {
-  min-height: 2.75rem;
-  padding: .25rem .7rem;
-  border: 1px solid #bbb;
-  border-radius: .2rem;
-  background: #fff;
-  color: #111;
-  cursor: pointer;
-  font: inherit;
-  font-size: .875em;
-}
-#public-web-article .btn-primary { background: #111; border-color: #111; color: #fff; }
-#public-web-article .btn:disabled { border-color: #ddd; color: #737373; cursor: default; }
-#public-web-article .count { min-width: 3rem; text-align: center; font-variant-numeric: tabular-nums; }
 #public-web-article .diagram {
   margin-block: 1.5rem;
   padding-block: 1rem;
-  border-block: 1px solid #ddd;
+  border-block: 1px solid var(--site-line, #ddd);
 }
-#public-web-article .diagram-grid {
+#public-web-article .diagram-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  padding-block: .85rem;
+  border-bottom: 1px solid var(--site-line, #ddd);
 }
-#public-web-article .layers { display: grid; justify-items: center; gap: .3rem; }
 #public-web-article .layer {
   box-sizing: border-box;
-  position: relative;
-  isolation: isolate;
+  justify-self: center;
+  width: var(--width);
+  min-height: 3rem;
   display: grid;
   place-items: center;
-  inline-size: var(--width);
-  min-block-size: 2.75rem;
-  padding: .25rem .75rem;
-  border: 0;
-  background: transparent;
-  color: #111;
-  cursor: pointer;
-  font: inherit;
-  line-height: 1.2;
-}
-#public-web-article .layer::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  content: "";
-  background: #eee;
-  background: color-mix(in srgb, #000 var(--shade), #fff);
+  padding: .5rem .85rem;
+  margin: 0;
+  background: var(--layer-bg, #eee);
+  background: color-mix(in srgb, var(--site-text, #111) var(--shade), var(--site-bg, #fdfdfd));
   clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
+  font-size: 1em;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
 }
-#public-web-article .layer:hover::before { background: #d0d0d0; }
-#public-web-article .layer[aria-pressed="true"] { color: #fff; }
-#public-web-article .layer[aria-pressed="true"]::before { background: #111; }
+#public-web-article .surface .layer {
+  color: var(--site-bg, #fdfdfd);
+  background: var(--site-text, #111);
+}
+#public-web-article .surface { border-bottom: 0; }
+#public-web-article .detail p { margin: 0; }
+#public-web-article .detail p + p { margin-top: .45rem; }
 #public-web-article .waterline {
-  width: 100%;
   display: flex;
   align-items: center;
-  gap: .5rem;
-  font-size: .8em;
-  white-space: nowrap;
-  margin-block: .15rem;
+  gap: .6rem;
+  font-size: .85em;
 }
 #public-web-article .waterline::before, #public-web-article .waterline::after {
   content: "";
-  border-top: 1px dashed #777;
+  border-top: 1px dashed var(--site-muted, #777);
   flex: 1;
 }
-#public-web-article .detail { border-inline-start: 1px solid #ddd; padding-inline-start: 1rem; }
-#public-web-article .detail h3 { font-size: 1.2em; margin-bottom: .35em; }
-#public-web-article .detail p { margin: 0; }
 #public-web-article figcaption { margin-block-start: .75rem; }
 #public-web-article figcaption, #public-web-article .source { font-size: .875em; }
 
-/* 深色模式 */
-html[data-theme="dark"] #public-web-article button:focus-visible { outline-color: #e6e6e6; }
-html[data-theme="dark"] #public-web-article .btn { background: #1c1c1c; border-color: #444; color: #e6e6e6; }
-html[data-theme="dark"] #public-web-article .btn-primary { background: #e6e6e6; border-color: #e6e6e6; color: #111; }
-html[data-theme="dark"] #public-web-article .btn:disabled { background: #1c1c1c; border-color: #333; color: #6f6f6f; }
-html[data-theme="dark"] #public-web-article .diagram { border-color: #2e2e2e; }
-html[data-theme="dark"] #public-web-article .detail { border-color: #2e2e2e; }
-html[data-theme="dark"] #public-web-article .layer { color: #e6e6e6; }
-html[data-theme="dark"] #public-web-article .layer::before { background: #2a2a2a; background: color-mix(in srgb, #fff var(--shade), #121212); }
-html[data-theme="dark"] #public-web-article .layer:hover::before { background: #404040; }
-html[data-theme="dark"] #public-web-article .layer[aria-pressed="true"] { color: #111; }
-html[data-theme="dark"] #public-web-article .layer[aria-pressed="true"]::before { background: #e6e6e6; }
-html[data-theme="dark"] #public-web-article .waterline::before,
-html[data-theme="dark"] #public-web-article .waterline::after { border-top-color: #888; }
+html[data-theme="dark"] #public-web-article .layer { --layer-bg: #2a2a2a; }
 
 @media (max-width: 620px) {
-  #public-web-article .diagram-grid { grid-template-columns: 1fr; gap: .85rem; }
-  #public-web-article .detail { border: 0; border-block-start: 1px solid #ddd; padding: .85rem 0 0; }
+  #public-web-article .diagram-row { grid-template-columns: 1fr; gap: .65rem; }
 }
 </style>
 
-<div id="public-web-article" lang="zh-Hans">
-  <div data-copy="zh" lang="zh-Hans">
+<div id="public-web-article">
+  <div data-i18n="zh" lang="zh-Hans">
     <p>搜索引擎能找到开源代码、新闻和论文。它找不到工厂昨晚的原始监测记录，也找不到老师傅听出机器故障时捕捉到的那点异响。它们都是真实世界里有用的信息，只是很少以能被搜索的方式留下来。</p>
     <p>公开互联网像露出水面的冰山一角。我把水线以下的信息分成五类，看看它们在记录、保存、公开和检索的过程中，分别在哪里被漏掉。</p>
   </div>
-  <div data-copy="en" lang="en" hidden>
+  <div data-i18n="en" lang="en">
     <p>A search engine can find open-source code, news stories, and papers. It is unlikely to find the raw readings from a factory last night or the slight change in sound that told an experienced technician a machine was about to fail. Both are useful pieces of information. Both rarely survive in a form you can search.</p>
     <p>The public web is the tip of the iceberg. Below the waterline are five kinds of information that show what can drop out as we record it, keep it, share it, and make it searchable.</p>
   </div>
 
   <figure class="diagram" aria-labelledby="public-web-figure-heading">
-    <h2 id="public-web-figure-heading"><span data-copy="zh">从公开网页往下看</span><span data-copy="en" hidden>Below the public web</span></h2>
-    <div class="tools">
-      <div class="tool-row">
-        <button class="btn" type="button" data-step="-1" disabled><span data-copy="zh">上一层</span><span data-copy="en" hidden>Previous</span></button>
-        <span class="count" data-count aria-hidden="true">水线</span>
-        <button class="btn" type="button" data-step="1"><span data-copy="zh">下一层</span><span data-copy="en" hidden>Next</span></button>
+    <h2 id="public-web-figure-heading">
+      <span data-i18n="zh" lang="zh-Hans">从公开网页往下看</span>
+      <span data-i18n="en" lang="en">Below the public web</span>
+    </h2>
+    <section class="diagram-row surface" aria-labelledby="public-web-layer-0">
+      <h3 class="layer" id="public-web-layer-0" style="--width:60%;--shade:7%">
+        <span data-i18n="zh" lang="zh-Hans">公开网页</span>
+        <span data-i18n="en" lang="en">Public web</span>
+      </h3>
+      <div class="detail">
+        <div data-i18n="zh" lang="zh-Hans">
+          <p>维基百科、公开论文和开源项目都能提供有用线索。能公开访问的网页，还要经过爬取和索引，才有机会出现在搜索结果里。</p>
+          <p><strong>AI 盲区</strong>　搜索结果受抓取、索引和排序影响。模型从公开网页学到的内容，也受到谁愿意发布、用哪种语言发布的影响。</p>
+        </div>
+        <div data-i18n="en" lang="en">
+          <p>Wikipedia, public papers, and open-source projects can all provide useful leads. A public page still needs to be crawled and indexed to appear in search results.</p>
+          <p><strong>AI blind spot.</strong> Search results depend on crawling, indexing, and ranking. What a model learns from the public web also depends on who publishes and in which language.</p>
+        </div>
       </div>
-      <div class="tool-row">
-        <button class="btn btn-primary" type="button" data-view="examples" aria-pressed="true"><span data-copy="zh">典型案例</span><span data-copy="en" hidden>Examples</span></button>
-        <button class="btn" type="button" data-view="blind" aria-pressed="false"><span data-copy="zh">AI 盲区</span><span data-copy="en" hidden>AI blind spots</span></button>
-      </div>
+    </section>
+    <div class="waterline">
+      <span data-i18n="zh" lang="zh-Hans">公开互联网水线</span>
+      <span data-i18n="en" lang="en">Public web waterline</span>
     </div>
-    <div class="diagram-grid">
-      <div class="layers">
-        <button class="layer" type="button" data-layer="0" aria-pressed="true" style="--width:60%;--shade:7%"><span data-copy="zh">公开网页</span><span data-copy="en" hidden>Public web</span></button>
-        <div class="waterline"><span data-copy="zh">公开互联网水线</span><span data-copy="en" hidden>Public web waterline</span></div>
-        <button class="layer" type="button" data-layer="1" aria-pressed="false" style="--width:68%;--shade:10%"><span data-copy="zh">私有数据</span><span data-copy="en" hidden>Private data</span></button>
-        <button class="layer" type="button" data-layer="2" aria-pressed="false" style="--width:76%;--shade:13%"><span data-copy="zh">瞬时数据</span><span data-copy="en" hidden>Transient data</span></button>
-        <button class="layer" type="button" data-layer="3" aria-pressed="false" style="--width:84%;--shade:16%"><span data-copy="zh">离线档案</span><span data-copy="en" hidden>Offline archives</span></button>
-        <button class="layer" type="button" data-layer="4" aria-pressed="false" style="--width:92%;--shade:19%"><span data-copy="zh">经验与失败记录</span><span data-copy="en" hidden>Know-how and failures</span></button>
-        <button class="layer" type="button" data-layer="5" aria-pressed="false" style="--width:100%;--shade:22%"><span data-copy="zh">未被观测的世界</span><span data-copy="en" hidden>The unobserved world</span></button>
+    <section class="diagram-row" aria-labelledby="public-web-layer-1">
+      <h3 class="layer" id="public-web-layer-1" style="--width:68%;--shade:10%">
+        <span data-i18n="zh" lang="zh-Hans">私有数据</span>
+        <span data-i18n="en" lang="en">Private data</span>
+      </h3>
+      <div class="detail">
+        <div data-i18n="zh" lang="zh-Hans">
+          <p>银行账本、晶圆厂工艺参数、医院病历和公司内部代码，都可能已经数字化，并有各自的访问权限。</p>
+          <p><strong>AI 盲区</strong>　通用模型可以解释故障类型。要知道某条产线为什么停机，需要有权限查看那条产线的记录。</p>
+        </div>
+        <div data-i18n="en" lang="en">
+          <p>Bank ledgers, semiconductor process settings, medical records, and internal code may all be digital and subject to access controls.</p>
+          <p><strong>AI blind spot.</strong> A general model can explain types of equipment failure. Diagnosing why a particular production line stopped takes access to that line’s records.</p>
+        </div>
       </div>
-      <div class="detail" aria-live="polite" aria-atomic="true">
-        <h3 data-detail-title>公开网页</h3>
-        <p data-detail-copy>维基百科、公开论文和开源项目都能提供有用线索。能公开访问的网页，还要经过爬取和索引，才有机会出现在搜索结果里。</p>
+    </section>
+    <section class="diagram-row" aria-labelledby="public-web-layer-2">
+      <h3 class="layer" id="public-web-layer-2" style="--width:76%;--shade:13%">
+        <span data-i18n="zh" lang="zh-Hans">瞬时数据</span>
+        <span data-i18n="en" lang="en">Transient data</span>
+      </h3>
+      <div class="detail">
+        <div data-i18n="zh" lang="zh-Hans">
+          <p>监控录像会被覆盖，传感器可能只保留异常片段。ATLAS 则用触发系统筛选要记录的碰撞事件。</p>
+          <p><strong>AI 盲区</strong>　留存的数据反映了当时的筛选规则。阈值以下的早期征兆可能已经随缓冲区一起消失。</p>
+        </div>
+        <div data-i18n="en" lang="en">
+          <p>Surveillance footage can be overwritten. Sensors may save only segments around anomalies. ATLAS uses a trigger system to select collisions to record.</p>
+          <p><strong>AI blind spot.</strong> The surviving records reflect the rules used to keep them. Early warning signs below a threshold may have vanished with the original buffer.</p>
+        </div>
       </div>
-    </div>
+    </section>
+    <section class="diagram-row" aria-labelledby="public-web-layer-3">
+      <h3 class="layer" id="public-web-layer-3" style="--width:84%;--shade:16%">
+        <span data-i18n="zh" lang="zh-Hans">离线档案</span>
+        <span data-i18n="en" lang="en">Offline archives</span>
+      </h3>
+      <div class="detail">
+        <div data-i18n="zh" lang="zh-Hans">
+          <p>纸质账本、胶片、手写信件和未录制的口述史，往往需要到现场查阅或访谈才能接触。</p>
+          <p><strong>AI 盲区</strong>　馆藏目录可能只能告诉我们一份文件存在。要查它写了什么，还需要原件、扫描件或可靠转录。</p>
+        </div>
+        <div data-i18n="en" lang="en">
+          <p>Paper ledgers, film, handwritten letters, and unrecorded oral histories may require an in-person visit or interview.</p>
+          <p><strong>AI blind spot.</strong> A catalog may tell you that a document exists. Learning what it says still takes the original, a scan, or a reliable transcript.</p>
+        </div>
+      </div>
+    </section>
+    <section class="diagram-row" aria-labelledby="public-web-layer-4">
+      <h3 class="layer" id="public-web-layer-4" style="--width:92%;--shade:19%">
+        <span data-i18n="zh" lang="zh-Hans">经验与失败记录</span>
+        <span data-i18n="en" lang="en">Know-how and failures</span>
+      </h3>
+      <div class="detail">
+        <div data-i18n="zh" lang="zh-Hans">
+          <p>老师傅听异响、厨师判断火候、研究者决定放弃一条路线，都依赖难以整理成文的细节。</p>
+          <p><strong>AI 盲区</strong>　只看到成功论文和最终操作流程，容易低估那些被试过、失败过，最后没有公开的方法。</p>
+        </div>
+        <div data-i18n="en" lang="en">
+          <p>Diagnosing a machine by sound, judging a pan by smell, and deciding to abandon a line of research all draw on details that are hard to put in writing.</p>
+          <p><strong>AI blind spot.</strong> Published papers and final procedures can hide the approaches that people tried, found wanting, and never shared.</p>
+        </div>
+      </div>
+    </section>
+    <section class="diagram-row" aria-labelledby="public-web-layer-5">
+      <h3 class="layer" id="public-web-layer-5" style="--width:100%;--shade:22%">
+        <span data-i18n="zh" lang="zh-Hans">未被观测的世界</span>
+        <span data-i18n="en" lang="en">The unobserved world</span>
+      </h3>
+      <div class="detail">
+        <div data-i18n="zh" lang="zh-Hans">
+          <p>深海现场、大气微尺度变化和细胞内过程，只能在特定地点和时间被有限的仪器采到。</p>
+          <p><strong>AI 盲区</strong>　测量点之间发生了什么，需要额外观测或带着不确定性推断。再多网页也无法补齐一次从未做过的测量。</p>
+        </div>
+        <div data-i18n="en" lang="en">
+          <p>Our instruments sample deep-sea environments, small-scale atmospheric changes, and cellular processes at specific times and places.</p>
+          <p><strong>AI blind spot.</strong> What happened between measurements still takes more observation or uncertain inference. More webpages cannot recover a measurement no one made.</p>
+        </div>
+      </div>
+    </section>
     <figcaption>
-      <span data-copy="zh">点击任一层，或逐层查看。层宽仅用于示意。</span>
-      <span data-copy="en" hidden>Select a layer or step through them. The widths are illustrative.</span>
+      <span data-i18n="zh" lang="zh-Hans">各层宽度仅用于示意。</span>
+      <span data-i18n="en" lang="en">Layer widths are illustrative.</span>
     </figcaption>
   </figure>
 
-  <div class="copy" data-copy="zh" lang="zh-Hans">
+  <div class="copy" data-i18n="zh" lang="zh-Hans">
     <section>
       <h2>1. 数据已经记录，但访问受限</h2>
       <p>银行的实时交易账本、晶圆厂的工艺参数、航空发动机的试车日志、医院的电子病历，以及团队的内部代码和聊天记录，都有明确的用途和访问权限。你可能能读到一款芯片的公开规格，却看不到生产线上哪一批晶圆出现了波动，以及工程师当时怎么处理。</p>
@@ -198,7 +227,7 @@ html[data-theme="dark"] #public-web-article .waterline::after { border-top-color
     </section>
   </div>
 
-  <div class="copy" data-copy="en" lang="en" hidden>
+  <div class="copy" data-i18n="en" lang="en">
     <section>
       <h2>1. Some data exists behind access controls</h2>
       <p>Bank ledgers, chip fabrication settings, aircraft engine test logs, electronic medical records, and internal code and chat histories all have defined uses and permissions. You might find a chip’s public specifications without ever seeing which batch of wafers went out of tolerance or how the engineers responded.</p>
@@ -233,77 +262,3 @@ html[data-theme="dark"] #public-web-article .waterline::after { border-top-color
     </section>
   </div>
 </div>
-
-<script>
-(() => {
-  const article = document.getElementById("public-web-article");
-  const layers = [...article.querySelectorAll("[data-layer]")];
-  const viewButtons = article.querySelectorAll("[data-view]");
-  const steps = article.querySelectorAll("[data-step]");
-  const localizedCopy = article.querySelectorAll("[data-copy]");
-  const count = article.querySelector("[data-count]");
-  const detailTitle = article.querySelector("[data-detail-title]");
-  const detailCopy = article.querySelector("[data-detail-copy]");
-
-  const content = {
-    zh: [
-      ["公开网页", "维基百科、公开论文和开源项目都能提供有用线索。能公开访问的网页，还要经过爬取和索引，才有机会出现在搜索结果里。", "搜索结果受抓取、索引和排序影响。模型从公开网页学到的内容，也受到谁愿意发布、用哪种语言发布的影响。"],
-      ["私有数据", "银行账本、晶圆厂工艺参数、医院病历和公司内部代码，都可能已经数字化，并有各自的访问权限。", "通用模型可以解释故障类型。要知道某条产线为什么停机，需要有权限查看那条产线的记录。"],
-      ["瞬时数据", "监控录像会被覆盖，传感器可能只保留异常片段。ATLAS 则用触发系统筛选要记录的碰撞事件。", "留存的数据反映了当时的筛选规则。阈值以下的早期征兆可能已经随缓冲区一起消失。"],
-      ["离线档案", "纸质账本、胶片、手写信件和未录制的口述史，往往需要到现场查阅或访谈才能接触。", "馆藏目录可能只能告诉我们一份文件存在。要查它写了什么，还需要原件、扫描件或可靠转录。"],
-      ["经验与失败记录", "老师傅听异响、厨师判断火候、研究者决定放弃一条路线，都依赖难以整理成文的细节。", "只看到成功论文和最终操作流程，容易低估那些被试过、失败过，最后没有公开的方法。"],
-      ["未被观测的世界", "深海现场、大气微尺度变化和细胞内过程，只能在特定地点和时间被有限的仪器采到。", "测量点之间发生了什么，需要额外观测或带着不确定性推断。再多网页也无法补齐一次从未做过的测量。"]
-    ],
-    en: [
-      ["Public web", "Wikipedia, public papers, and open-source projects can all provide useful leads. A public page still needs to be crawled and indexed to appear in search results.", "Search results depend on crawling, indexing, and ranking. What a model learns from the public web also depends on who publishes and in which language."],
-      ["Private data", "Bank ledgers, semiconductor process settings, medical records, and internal code may all be digital and subject to access controls.", "A general model can explain types of equipment failure. Diagnosing why a particular production line stopped takes access to that line’s records."],
-      ["Transient data", "Surveillance footage can be overwritten. Sensors may save only segments around anomalies. ATLAS uses a trigger system to select collisions to record.", "The surviving records reflect the rules used to keep them. Early warning signs below a threshold may have vanished with the original buffer."],
-      ["Offline archives", "Paper ledgers, film, handwritten letters, and unrecorded oral histories may require an in-person visit or interview.", "A catalog may tell you that a document exists. Learning what it says still takes the original, a scan, or a reliable transcript."],
-      ["Know-how and failures", "Diagnosing a machine by sound, judging a pan by smell, and deciding to abandon a line of research all draw on details that are hard to put in writing.", "Published papers and final procedures can hide the approaches that people tried, found wanting, and never shared."],
-      ["The unobserved world", "Our instruments sample deep-sea environments, small-scale atmospheric changes, and cellular processes at specific times and places.", "What happened between measurements still takes more observation or uncertain inference. More webpages cannot recover a measurement no one made."]
-    ]
-  };
-
-  // 语言跟随右上角的全站开关
-  let language = document.documentElement.getAttribute("data-lang") === "en" ? "en" : "zh";
-  let layer = 0;
-  let view = "examples";
-
-  function render() {
-    article.lang = language === "zh" ? "zh-Hans" : "en";
-    localizedCopy.forEach((item) => { item.hidden = item.dataset.copy !== language; });
-    viewButtons.forEach((button) => select(button, button.dataset.view === view));
-    layers.forEach((button, index) => button.setAttribute("aria-pressed", String(index === layer)));
-    steps[0].disabled = layer === 0;
-    steps[1].disabled = layer === layers.length - 1;
-    count.textContent = layer ? layer + " / 5" : (language === "zh" ? "水线" : "Surface");
-
-    const [title, examples, blindSpot] = content[language][layer];
-    detailTitle.textContent = title;
-    detailCopy.textContent = view === "examples" ? examples : blindSpot;
-  }
-
-  function select(button, selected) {
-    button.setAttribute("aria-pressed", String(selected));
-    button.classList.toggle("btn-primary", selected);
-  }
-
-  document.addEventListener("site:language", (event) => {
-    language = event.detail === "en" ? "en" : "zh";
-    render();
-  });
-  viewButtons.forEach((button) => button.addEventListener("click", () => {
-    view = button.dataset.view;
-    render();
-  }));
-  layers.forEach((button) => button.addEventListener("click", () => {
-    layer = Number(button.dataset.layer);
-    render();
-  }));
-  steps.forEach((button) => button.addEventListener("click", () => {
-    layer += Number(button.dataset.step);
-    render();
-  }));
-  render();
-})();
-</script>
