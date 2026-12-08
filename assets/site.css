@@ -41,7 +41,8 @@ a:visited { color: var(--site-link-visited); }
 .site-header { border-top-color: var(--site-line); border-bottom-color: var(--site-line); }
 .site-title, .site-title:visited { color: var(--site-text); }
 .site-footer { border-top-color: var(--site-line); }
-.post-meta, .footer-col-wrapper, .rss-subscribe, .footer-heading { color: var(--site-muted); }
+.site-footer .social-media-list { margin-bottom: 0; font-size: 15px; }
+.post-meta, .footer-col-wrapper, .footer-heading { color: var(--site-muted); }
 .social-media-list .svg-icon { fill: var(--site-muted); }
 blockquote { color: var(--site-muted); border-left-color: var(--site-line); }
 pre, code { background-color: var(--site-code-bg); border-color: var(--site-line); color: var(--site-text); }
