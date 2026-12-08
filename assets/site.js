@@ -13,11 +13,8 @@
     }
 
     var titles = window.PAGE_TITLES;
-    if (titles && titles.zh && titles.en) {
-      var currentTitle = document.title;
-      var oldTitle = language === "en" ? titles.zh : titles.en;
-      var newTitle = titles[language];
-      document.title = currentTitle.replace(oldTitle, newTitle);
+    if (titles && titles[language]) {
+      document.title = titles[language];
     }
 
     var changeEvent = new CustomEvent("site:language", { detail: language });

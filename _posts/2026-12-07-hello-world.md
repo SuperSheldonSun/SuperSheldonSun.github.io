@@ -2,6 +2,9 @@
 layout: post
 title: 我的第一篇博客
 title_en: My First Blog Post
+description: 这是我在这个网站上写的第一篇文章，聊聊为什么开始写博客以及以后会写什么。
+description_en: My first post on this site, about why I started a blog and what I plan to write.
+lang: zh-Hans
 ---
 
 <div data-i18n="zh" markdown="1">

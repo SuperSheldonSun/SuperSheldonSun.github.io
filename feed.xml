@@ -1,0 +1,49 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <generator uri="https://jekyllrb.com/" version="{{ jekyll.version }}">Jekyll</generator>
+  <link href="{{ "/feed.xml" | absolute_url }}" rel="self" type="application/atom+xml" />
+  <link href="{{ "/" | absolute_url }}" rel="alternate" type="text/html" />
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <id>{{ "/feed.xml" | absolute_url }}</id>
+  <title>{{ site.title | xml_escape }}</title>
+  {%- if site.description %}
+  <subtitle>{{ site.description | xml_escape }}</subtitle>
+  {%- endif %}
+  {%- if site.author %}
+  <author>
+    <name>{{ site.author | xml_escape }}</name>
+    {%- if site.email %}
+    <email>{{ site.email | xml_escape }}</email>
+    {%- endif %}
+  </author>
+  {%- endif %}
+  {%- for post in site.posts limit: 10 %}
+  <entry>
+    <title>{{ post.title | xml_escape }}</title>
+    <link href="{{ post.url | absolute_url }}" rel="alternate" type="text/html" title="{{ post.title | xml_escape }}" />
+    <published>{{ post.date | date_to_xmlschema }}</published>
+    <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
+    <id>{{ post.id | absolute_url | xml_escape }}</id>
+    {%- if post.content contains 'data-i18n="en"' %}
+      {%- capture feed_body -%}
+        {%- if post.description -%}
+          <p>{{ post.description | escape }}</p>
+        {%- endif -%}
+        <p><a href="{{ post.url | absolute_url }}">在网站上阅读完整双语版本 / Read the full bilingual post on the web</a></p>
+      {%- endcapture -%}
+      <content type="html" xml:base="{{ post.url | absolute_url | xml_escape }}">{{ feed_body | xml_escape }}</content>
+    {%- else %}
+      <content type="html" xml:base="{{ post.url | absolute_url | xml_escape }}">{{ post.content | strip | xml_escape }}</content>
+      {%- if post.description %}
+      <summary>{{ post.description | xml_escape }}</summary>
+      {%- endif %}
+    {%- endif %}
+    <author>
+      <name>{{ post.author | default: site.author | xml_escape }}</name>
+    </author>
+  </entry>
+  {%- endfor %}
+</feed>

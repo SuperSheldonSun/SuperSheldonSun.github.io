@@ -21,6 +21,13 @@ layout: default
     {{ content }}
   </div>
 
+  <nav class="post-nav" aria-label="Post navigation">
+    <a href="{{ "/" | relative_url }}">
+      <span data-i18n="zh">← 返回文章列表</span>
+      <span data-i18n="en">← Back to posts</span>
+    </a>
+  </nav>
+
   {%- if site.disqus.shortname -%}
     {%- include disqus_comments.html -%}
   {%- endif -%}

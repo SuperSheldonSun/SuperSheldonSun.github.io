@@ -5,10 +5,22 @@
   {%- seo -%}
 
   <!-- 页面加载前先读取保存的语言和明暗设置，避免闪烁 -->
+  {%- if page.title -%}
+    {%- assign title_zh = page.title | append: " | " | append: site.title -%}
+    {%- assign title_en_base = page.title_en | default: page.title -%}
+    {%- assign title_en = title_en_base | append: " | " | append: site.title -%}
+  {%- elsif site.description -%}
+    {%- assign desc_en = site.description_en | default: site.description -%}
+    {%- assign title_zh = site.title | append: " | " | append: site.description -%}
+    {%- assign title_en = site.title | append: " | " | append: desc_en -%}
+  {%- else -%}
+    {%- assign title_zh = site.title -%}
+    {%- assign title_en = site.title -%}
+  {%- endif -%}
   <script>
     window.PAGE_TITLES = {
-      zh: {{ page.title | default: site.title | jsonify }},
-      en: {{ page.title_en | default: page.title | default: site.title | jsonify }}
+      zh: {{ title_zh | jsonify }},
+      en: {{ title_en | jsonify }}
     };
     (function () {
       var savedLanguage = null;
