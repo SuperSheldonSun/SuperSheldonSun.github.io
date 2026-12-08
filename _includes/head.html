@@ -1,0 +1,51 @@
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- seo -%}
+
+  <!-- 页面加载前先读取保存的语言和明暗设置，避免闪烁 -->
+  <script>
+    window.PAGE_TITLES = {
+      zh: {{ page.title | default: site.title | jsonify }},
+      en: {{ page.title_en | default: page.title | default: site.title | jsonify }}
+    };
+    (function () {
+      var savedLanguage = null;
+      var savedTheme = null;
+      try {
+        savedLanguage = localStorage.getItem("site-language");
+        savedTheme = localStorage.getItem("site-theme");
+      } catch (error) {}
+
+      var language = savedLanguage === "en" ? "en" : "zh";
+
+      var theme = savedTheme;
+      if (theme !== "dark" && theme !== "light") {
+        var systemPrefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (systemPrefersDark) {
+          theme = "dark";
+        } else {
+          theme = "light";
+        }
+      }
+
+      var root = document.documentElement;
+      root.setAttribute("data-lang", language);
+      root.setAttribute("data-theme", theme);
+      if (language === "en") {
+        root.lang = "en";
+      } else {
+        root.lang = "zh-Hans";
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
+  <link rel="stylesheet" href="{{ "/assets/site.css" | relative_url }}">
+  <script src="{{ "/assets/site.js" | relative_url }}" defer></script>
+  {%- feed_meta -%}
+  {%- if jekyll.environment == 'production' and site.google_analytics -%}
+    {%- include google-analytics.html -%}
+  {%- endif -%}
+</head>

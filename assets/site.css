@@ -1,0 +1,84 @@
+/* 语言切换：只显示当前语言的内容 */
+html[data-lang="zh"] [data-i18n="en"],
+html[data-lang="en"] [data-i18n="zh"] {
+  display: none !important;
+}
+
+/* 颜色变量：浅色 */
+:root {
+  --site-bg: #fdfdfd;
+  --site-text: #111111;
+  --site-muted: #828282;
+  --site-line: #e8e8e8;
+  --site-link: #2a7ae2;
+  --site-link-visited: #1756a9;
+  --site-code-bg: #eef;
+  --site-button-bg: #ffffff;
+}
+
+/* 颜色变量：深色 */
+html[data-theme="dark"] {
+  --site-bg: #121212;
+  --site-text: #e6e6e6;
+  --site-muted: #9a9a9a;
+  --site-line: #2e2e2e;
+  --site-link: #7fb0f5;
+  --site-link-visited: #a6c4f0;
+  --site-code-bg: #1e1e24;
+  --site-button-bg: #1c1c1c;
+  color-scheme: dark;
+}
+
+/* 把 minima 的固定颜色换成变量 */
+body {
+  background-color: var(--site-bg);
+  color: var(--site-text);
+  transition: background-color .2s, color .2s;
+}
+a { color: var(--site-link); }
+a:visited { color: var(--site-link-visited); }
+.site-header { border-top-color: var(--site-line); border-bottom-color: var(--site-line); }
+.site-title, .site-title:visited { color: var(--site-text); }
+.site-footer { border-top-color: var(--site-line); }
+.post-meta, .footer-col-wrapper, .rss-subscribe, .footer-heading { color: var(--site-muted); }
+.social-media-list .svg-icon { fill: var(--site-muted); }
+blockquote { color: var(--site-muted); border-left-color: var(--site-line); }
+pre, code { background-color: var(--site-code-bg); border-color: var(--site-line); }
+table th, table td { border-color: var(--site-line); }
+html[data-theme="dark"] table tr:nth-child(even) { background-color: #1a1a1a; }
+html[data-theme="dark"] table th { background-color: #202020; }
+hr { border-color: var(--site-line); }
+
+/* 右上角按钮 */
+.site-tools {
+  float: right;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+}
+.site-tool-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--site-line);
+  border-radius: 6px;
+  background: var(--site-button-bg);
+  color: var(--site-text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.site-tool-button:hover { border-color: var(--site-muted); }
+.site-tool-button:focus-visible { outline: 2px solid var(--site-link); outline-offset: 2px; }
+
+/* 浅色时显示月亮（点了变深色），深色时显示太阳 */
+html[data-theme="light"] .icon-sun { display: none; }
+html[data-theme="dark"] .icon-moon { display: none; }
+
+/* 首页个人介绍 */
+.profile-intro { margin-bottom: 30px; }
+.profile-intro h1 { margin-bottom: 8px; }

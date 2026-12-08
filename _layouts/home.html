@@ -1,0 +1,32 @@
+---
+layout: default
+---
+
+<div class="home">
+  {{ content }}
+
+  {%- if site.posts.size > 0 -%}
+    <h2 class="post-list-heading">
+      <span data-i18n="zh">文章</span>
+      <span data-i18n="en">Posts</span>
+    </h2>
+    <ul class="post-list">
+      {%- for post in site.posts -%}
+      <li>
+        <span class="post-meta">{{ post.date | date: "%Y-%m-%d" }}</span>
+        <h3>
+          <a class="post-link" href="{{ post.url | relative_url }}">
+            <span data-i18n="zh">{{ post.title | escape }}</span>
+            <span data-i18n="en">{{ post.title_en | default: post.title | escape }}</span>
+          </a>
+        </h3>
+      </li>
+      {%- endfor -%}
+    </ul>
+
+    <p class="rss-subscribe">
+      <span data-i18n="zh">通过 <a href="{{ "/feed.xml" | relative_url }}">RSS</a> 订阅</span>
+      <span data-i18n="en">Subscribe <a href="{{ "/feed.xml" | relative_url }}">via RSS</a></span>
+    </p>
+  {%- endif -%}
+</div>

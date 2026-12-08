@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "公开互联网之外，还有多少信息？"
+title_en: "How Much Information Lies Beyond the Public Web?"
 description: "从私有数据到未被观测的世界，看看公开互联网遗漏了什么。"
 lang: zh-Hans
 date: 2026-12-07 20:40:00 -0500
@@ -22,7 +23,6 @@ date: 2026-12-07 20:40:00 -0500
   flex-wrap: wrap;
   gap: .45rem;
 }
-#public-web-article .language-switch { margin-block-end: 1rem; }
 #public-web-article .tools { justify-content: space-between; margin-block-end: 1rem; }
 #public-web-article .btn {
   min-height: 2.75rem;
@@ -98,6 +98,21 @@ date: 2026-12-07 20:40:00 -0500
 #public-web-article figcaption { margin-block-start: .75rem; }
 #public-web-article figcaption, #public-web-article .source { font-size: .875em; }
 
+/* 深色模式 */
+html[data-theme="dark"] #public-web-article button:focus-visible { outline-color: #e6e6e6; }
+html[data-theme="dark"] #public-web-article .btn { background: #1c1c1c; border-color: #444; color: #e6e6e6; }
+html[data-theme="dark"] #public-web-article .btn-primary { background: #e6e6e6; border-color: #e6e6e6; color: #111; }
+html[data-theme="dark"] #public-web-article .btn:disabled { background: #1c1c1c; border-color: #333; color: #6f6f6f; }
+html[data-theme="dark"] #public-web-article .diagram { border-color: #2e2e2e; }
+html[data-theme="dark"] #public-web-article .detail { border-color: #2e2e2e; }
+html[data-theme="dark"] #public-web-article .layer { color: #e6e6e6; }
+html[data-theme="dark"] #public-web-article .layer::before { background: #2a2a2a; background: color-mix(in srgb, #fff var(--shade), #121212); }
+html[data-theme="dark"] #public-web-article .layer:hover::before { background: #404040; }
+html[data-theme="dark"] #public-web-article .layer[aria-pressed="true"] { color: #111; }
+html[data-theme="dark"] #public-web-article .layer[aria-pressed="true"]::before { background: #e6e6e6; }
+html[data-theme="dark"] #public-web-article .waterline::before,
+html[data-theme="dark"] #public-web-article .waterline::after { border-top-color: #888; }
+
 @media (max-width: 620px) {
   #public-web-article .diagram-grid { grid-template-columns: 1fr; gap: .85rem; }
   #public-web-article .detail { border: 0; border-block-start: 1px solid #ddd; padding: .85rem 0 0; }
@@ -105,11 +120,6 @@ date: 2026-12-07 20:40:00 -0500
 </style>
 
 <div id="public-web-article" lang="zh-Hans">
-  <div class="tool-row language-switch" role="group" aria-label="文章语言 / Article language">
-    <button class="btn btn-primary" type="button" data-language="zh" lang="zh-Hans" aria-pressed="true">中文</button>
-    <button class="btn" type="button" data-language="en" lang="en" aria-pressed="false">English</button>
-  </div>
-
   <div data-copy="zh" lang="zh-Hans">
     <p>搜索引擎能找到开源代码、新闻和论文。它找不到工厂昨晚的原始监测记录，也找不到老师傅听出机器故障时捕捉到的那点异响。它们都是真实世界里有用的信息，只是很少以能被搜索的方式留下来。</p>
     <p>公开互联网像露出水面的冰山一角。我把水线以下的信息分成五类，看看它们在记录、保存、公开和检索的过程中，分别在哪里被漏掉。</p>
@@ -227,11 +237,7 @@ date: 2026-12-07 20:40:00 -0500
 <script>
 (() => {
   const article = document.getElementById("public-web-article");
-  const postTitle = article.closest(".post").querySelector(".post-title");
-  const originalTitle = document.title;
-  const titles = { zh: postTitle.textContent, en: "How Much Information Lies Beyond the Public Web?" };
   const layers = [...article.querySelectorAll("[data-layer]")];
-  const languageButtons = article.querySelectorAll("[data-language]");
   const viewButtons = article.querySelectorAll("[data-view]");
   const steps = article.querySelectorAll("[data-step]");
   const localizedCopy = article.querySelectorAll("[data-copy]");
@@ -258,17 +264,14 @@ date: 2026-12-07 20:40:00 -0500
     ]
   };
 
-  let language = "zh";
+  // 语言跟随右上角的全站开关
+  let language = document.documentElement.getAttribute("data-lang") === "en" ? "en" : "zh";
   let layer = 0;
   let view = "examples";
 
   function render() {
     article.lang = language === "zh" ? "zh-Hans" : "en";
-    document.documentElement.lang = article.lang;
-    postTitle.textContent = titles[language];
-    document.title = originalTitle.replace(titles.zh, titles[language]);
     localizedCopy.forEach((item) => { item.hidden = item.dataset.copy !== language; });
-    languageButtons.forEach((button) => select(button, button.dataset.language === language));
     viewButtons.forEach((button) => select(button, button.dataset.view === view));
     layers.forEach((button, index) => button.setAttribute("aria-pressed", String(index === layer)));
     steps[0].disabled = layer === 0;
@@ -285,10 +288,10 @@ date: 2026-12-07 20:40:00 -0500
     button.classList.toggle("btn-primary", selected);
   }
 
-  languageButtons.forEach((button) => button.addEventListener("click", () => {
-    language = button.dataset.language;
+  document.addEventListener("site:language", (event) => {
+    language = event.detail === "en" ? "en" : "zh";
     render();
-  }));
+  });
   viewButtons.forEach((button) => button.addEventListener("click", () => {
     view = button.dataset.view;
     render();
