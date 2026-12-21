@@ -242,6 +242,15 @@ html[data-theme="dark"] .diagram .layer { --layer-bg: #2a2a2a; }
   color: var(--site-muted);
   line-height: 1.5;
 }
+.post-figure--paper img {
+  background: #fff;
+  padding: 8px;
+  box-sizing: border-box;
+}
+.post-figure--compact {
+  max-width: 520px;
+  margin-inline: auto;
+}
 
 @media (max-width: 620px) {
   .diagram-row { grid-template-columns: 1fr; gap: .65rem; }
