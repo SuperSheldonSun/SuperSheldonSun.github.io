@@ -143,6 +143,8 @@ By now, LLMs and modern agents have chewed through most of the public web—webp
 
 IDC 估计全球年度数据生成量会从 2025 年的 **218.4 ZB** 涨到 2030 年的 **718.5 ZB**，而 2030 年已安装的存储容量预计超过 **26 ZB**。这两个数口径不同，前者算的是创建、采集、复制和消费的年度总流量，后者是可反复使用的硬件容量，不能直接拿来相除得出有多少原始数据被丢掉。不过对文本模型来说丢了过程影响不大，对要在现场跑的 Physical AI 来说，没触发警报前那段微弱波动其实最有用，现在大多直接清掉了。
 
+说到底，这卡住的不只是存储，更是触发器问题。不只是 ATLAS，人脑平时也没法把每毫秒的视觉和触觉原始流全盘存下来，同样是在做高强度过滤。工厂传感器现在的尴尬，往往不在于没全量落盘，而在于触发条件太钝——等到故障警报响了才开始录，错过了真正值钱的微弱前兆；可反过来真要把所有现场信号全量存下来，成本和信噪比又未必扛得住。所以往后更现实的做法，大概不是把水管无限加粗，而是给物理世界做更聪明的边缘端 trigger，靠轻量化模型在现场识别出“这会儿有点不对劲”，再把前因后果留下来。
+
 <p class="source"><a href="https://arxiv.org/abs/2007.12539" target="_blank" rel="noopener noreferrer">ATLAS Run 2 触发系统论文</a> · <a href="https://www.idc.com/resource-center/definitions/what-are-the-global-datasphere-and-global-storagesphere/" target="_blank" rel="noopener noreferrer">IDC 数据生成量与存储容量口径</a></p>
 
 ## 3. 离线和屏幕之外的世界
@@ -159,6 +161,8 @@ IDC 估计全球年度数据生成量会从 2025 年的 **218.4 ZB** 涨到 2030
 
 另外公开记录本来就偏爱成功结果。Franco、Malhotra 和 Simonovits 追踪了 **221 项**社会科学实验，发现结果越显著的研究越容易写成论文发表。工程和科研里大体都一样，发出来的多半是跑通的结果和标准流程，中间试错、搞砸和放弃的路线很少留下来。对需要跟物理世界交互的 Physical AI 来说，光看“正确步骤”是不够的，它还得知道哪里容易出错、用力过猛会怎么坏，而这种失败边界恰恰最缺记录。
 
+更拧巴的是，这些失败边界既没法靠等，也没法随便造。除了大家只爱发成功结果，工业和现实场景里还有一个更实际的障碍：试错成本太高了。没人愿意为了给模型攒负样本，故意在晶圆产线上多废几批货，或者让真机反复去撞坏设备。就算真把老师傅的动作和力度完整录下来，人手和机械手的自由度、触觉传感器形态差异不小，数据本身还隔着一道跨本体迁移的坎。这大概也是为什么现在做 Physical AI 往往会在两条路上拉扯：一条靠第一视角穿戴设备、遥操作和数据工厂硬啃真实采集；另一条寄希望于世界模型和仿真环境，在虚拟里低成本地“摔够一万次”，再用少量真机数据去对齐物理缝隙。
+
 <p class="source"><a href="https://doi.org/10.1126/science.1255484" target="_blank" rel="noopener noreferrer">Franco、Malhotra 与 Simonovits，<i>Science</i>，2014</a></p>
 
 ## 5. 压根没有被观测到的细节
@@ -169,7 +173,7 @@ IDC 估计全球年度数据生成量会从 2025 年的 **218.4 ZB** 涨到 2030
 
 整体捋下来，公网上的网页和书基本吃得差不多了，付费墙靠花钱和人工能绕过去，公司内网也在日常工具的使用里透出一部分，留在纯数字文本里的增量确实快见顶了。
 
-往后尤其是对 **Physical AI** 来说，真正缺的还是水线下面这些跟互联网没太多关系的数据：来不及存下来的物理信号、离线和屏幕外的现场记录、很难写清楚的手感与失败边界，以及还没装传感器去测的物理过程。这些数据不会自己出现在网页上等人去爬，要补齐它们，只能靠在真实环境里铺更多传感器、把过程信号完整留下来、尽量记录现场经验，或者让机器人在物理世界里自己交互和试错来攒数据。
+往后尤其是对 **Physical AI** 来说，真正缺的还是水线下面这些跟互联网没太多关系的数据：来不及存下来的物理信号、离线和屏幕外的现场记录、很难写清楚的手感与失败边界，以及还没装传感器去测的物理过程。这些数据不会自己出现在网页上等人去爬，要补齐它们，只能靠在真实环境里铺更多传感器、用更聪明的触发器把关键过程留下来、尽量记录现场经验，或者借着仿真环境和可控的真机交互把失败边界补齐。
 
 下次看到讨论训练数据还能撑多久，或者自己检索某件事找不到答案时，可以先分清楚这件事是被权限挡住了，还是在物理世界里根本没人测过、没人留下来。
 </div>
@@ -191,6 +195,8 @@ A large share of real-world data is not gated by permissions; it simply is not k
 
 IDC estimates annual global data generation will grow from **218.4 ZB** in 2025 to **718.5 ZB** in 2030, while installed storage capacity in 2030 is projected at just over **26 ZB**. Because the first figure measures yearly flow (creation, capture, copying, consumption) and the second measures reusable hardware capacity, dividing one by the other does not tell you how much raw data was discarded. Still, while missing background streams rarely matter for text models, the subtle fluctuations before an alarm trips are often the most useful signals for Physical AI, and most of them are cleared away.
 
+At bottom, this is not just a storage bottleneck—it is a trigger problem. It is not only ATLAS: the human brain cannot keep every millisecond of raw visual and tactile input either, and relies on heavy filtering. The awkward reality with factory sensors is rarely that they fail to save everything, but that their triggers are too blunt—recording only after an alarm trips, once the subtle warning signs that actually matter have passed. Yet storing every raw signal on the floor is hard to justify on cost or signal-to-noise ratio. The more realistic path forward is probably not to widen the pipe indefinitely, but to build smarter edge triggers for the physical world: lightweight models running on site that spot when something feels off and keep the context leading up to and following it.
+
 <p class="source"><a href="https://arxiv.org/abs/2007.12539" target="_blank" rel="noopener noreferrer">ATLAS Run 2 trigger paper</a> · <a href="https://www.idc.com/resource-center/definitions/what-are-the-global-datasphere-and-global-storagesphere/" target="_blank" rel="noopener noreferrer">IDC’s definitions for data generation and storage capacity</a></p>
 
 ## 3. The offline and off-screen world
@@ -207,6 +213,8 @@ An experienced technician hears a slight off-sound in a machine, a cook tells wh
 
 Public records also skew toward successful outcomes. Franco, Malhotra, and Simonovits followed **221 social science experiments** and found that studies with stronger results were more likely to be written up and published. Engineering and research work similarly: working demos and final procedures get shared, while dead ends, broken setups, and abandoned paths rarely get documented. For Physical AI interacting with the real world, reading the happy path is not enough; it also needs failure boundaries and warning signs, which are the hardest records to find.
 
+Worse, those failure boundaries can neither be waited for passively nor cheaply manufactured. Beyond the bias toward publishing successes, industrial and real-world settings run into a more practical barrier: trial and error is expensive. Nobody wants to scrap a few extra batches of wafers on a fab line, or keep crashing real hardware, just to collect negative examples for a model. Even when a veteran’s motions and forces are recorded in full, human hands and robotic hands differ enough in degrees of freedom and tactile sensing that the data still has to clear a cross-embodiment transfer gap. That is largely why teams building Physical AI tend to pull in two directions: one grinds through real-world capture with egocentric wearables, teleoperation, and data factories; the other bets on world models and simulation to “fall ten thousand times” cheaply in virtual environments, then bridges the physical gap with a small amount of real-robot data.
+
 <p class="source"><a href="https://doi.org/10.1126/science.1255484" target="_blank" rel="noopener noreferrer">Franco, Malhotra, and Simonovits, <i>Science</i>, 2014</a></p>
 
 ## 5. Details that were never measured
@@ -217,7 +225,7 @@ Deep-sea ecosystems, small-scale atmospheric turbulence, molecular changes insid
 
 Taken together, public webpages and digitized books are mostly spoken for, paywalls can be crossed with licensing or manual collection, and even corporate intranets leak context as AI tools spread through daily work. Gains from pure digital text and code are approaching their limit.
 
-Going forward—especially for **Physical AI**—the real shortage lies below the waterline in data unrelated to the internet: transient physical signals that are never stored, offline and off-screen reality, tacit feel and failure boundaries, and physical processes without sensors on them. None of that shows up on webpages waiting to be scraped. Filling those gaps depends on deploying more sensors in real environments, keeping raw operational streams, capturing hands-on experience, and letting robots interact with the physical world and accumulate their own trial-and-error feedback.
+Going forward—especially for **Physical AI**—the real shortage lies below the waterline in data unrelated to the internet: transient physical signals that are never stored, offline and off-screen reality, tacit feel and failure boundaries, and physical processes without sensors on them. None of that shows up on webpages waiting to be scraped. Filling those gaps depends on deploying more sensors in real environments, using smarter triggers to keep the operational context that matters, capturing hands-on experience, and pairing simulation with controlled real-world interaction to map out failure boundaries.
 
 When assessing how long training data can last—or why a search comes up empty—it helps to separate what is merely behind an access gate from what nobody in the physical world ever measured or saved.
 </div>
